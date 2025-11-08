@@ -1,0 +1,178 @@
+/* General Theme */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Container Card */
+.container {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 800px;
+  margin: 30px auto;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* Headers */
+header {
+  text-align: center;
+  border-bottom: 3px solid #2196f3;
+  padding-bottom: 10px;
+}
+
+header h1 {
+  color: #1565c0;
+  margin-bottom: 5px;
+}
+
+header p {
+  font-size: 14px;
+  color: #555;
+}
+
+/* Form Section */
+.form-section {
+  text-align: center;
+  margin: 25px 0;
+}
+
+input {
+  padding: 10px;
+  width: 200px;
+  border-radius: 8px;
+  border: 1px solid #90caf9;
+  margin: 5px;
+  font-size: 14px;
+}
+
+button {
+  background: #1976d2;
+  color: white;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-weight: 500;
+}
+
+button:hover {
+  background: #0d47a1;
+}
+
+.clear-btn {
+  background: #e53935;
+}
+
+.clear-btn:hover {
+  background: #b71c1c;
+}
+
+/* Queue Table */
+.queue-section h2 {
+  text-align: center;
+  color: #1976d2;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+th {
+  background-color: #2196f3;
+  color: white;
+  padding: 12px;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+td {
+  background: #f9f9f9;
+  padding: 10px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+tr:hover td {
+  background: #e3f2fd;
+}
+
+/* Login Page */
+.login-box {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  width: 350px;
+  padding: 30px;
+  border-radius: 15px;
+}
+
+.login-box h2 {
+  color: #0d47a1;
+  margin-bottom: 20px;
+}
+
+.login-box input {
+  width: 80%;
+  margin: 8px 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #90caf9;
+}
+
+.login-box button {
+  width: 85%;
+  margin-top: 10px;
+  background: #1976d2;
+  border-radius: 8px;
+}
+
+.login-box button:hover {
+  background: #0d47a1;
+}
+
+/* Footer */
+footer {
+  margin-top: 25px;
+  text-align: center;
+  color: #555;
+}
+
+footer a {
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* Doctor Dashboard Buttons */
+.doctor-controls {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.next-btn, .clear-btn {
+  flex: 1;
+}

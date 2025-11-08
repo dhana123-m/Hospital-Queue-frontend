@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Doctor Dashboard | Hospital Queue</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Doctor Dashboard</h1>
+      <p>Manage the patient queue</p>
+    </header>
+
+    <section class="queue-section">
+      <h2>Queue</h2>
+      <table>
+        <thead><tr><th>#</th><th>Name</th><th>Symptoms</th></tr></thead>
+        <tbody id="queueBody"></tbody>
+      </table>
+
+      <button onclick="callNext()">Call Next</button>
+      <button onclick="clearQueue()" class="clear-btn">Clear Queue</button>
+    </section>
+
+    <footer><a href="login.html">Logout</a></footer>
+  </div>
+
+  <script>
+    const API_URL = "https://hospital-queue-backend-96e8.onrender.com";
+
+    async function loadQueue() {
+      const res = await fetch(`${API_URL}/queue`);
+      const data = await res.json();
+      const tbody = document.getElementById("queueBody");
+      tbody.innerHTML = "";
+      data.forEach((p, i) => {
+        tbody.innerHTML += `<tr><td>${i + 1}</td><td>${p.name}</td><td>${p.symptoms}</td></tr>`;
+      });
+    }
+
+    async function callNext() {
+      const res = await fetch(`${API_URL}/next`);
+      const data = await res.json();
+      alert(data.message || `Next: ${data.name}`);
+      loadQueue();
+    }
+
+    async function clearQueue() {
+      const res = await fetch(`${API_URL}/clear`, { method: "DELETE" });
+      const data = await res.json();
+      alert(data.message);
+      loadQueue();
+    }
+
+    loadQueue();
+    setInterval(loadQueue, 5000);
+  </script>
+</body>
+</html> 
